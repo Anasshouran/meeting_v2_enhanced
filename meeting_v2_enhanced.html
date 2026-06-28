@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل الاجتماعات | نظام إدارة الحجر الصحي ومعمل الرقابة على الأغذية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@400;600;700;800;900&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f0f3f7;
+            --bg-alt: #e8ecf1;
+            --surface: #ffffff;
+            --surface-hover: #fafbfd;
+            --surface-alt: #f5f7fa;
+            --border: #dde3eb;
+            --border-light: #e8edf3;
+            --border-focus: #b0c4cf;
+            --text: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --text-placeholder: #a8b5c4;
+            --primary: #0d5c63;
+            --primary-dark: #09484e;
+            --primary-light: #d4eef1;
+            --primary-surface: #edf7f8;
+            --accent: #c49b3c;
+            --accent-dark: #9e7a2e;
+            --accent-light: #fef6e0;
+            --accent-surface: #fffbf0;
+            --success: #15803d;
+            --success-light: #dcfce7;
+            --success-surface: #f0fdf4;
+            --warning: #b45309;
+            --warning-light: #fef3c7;
+            --danger: #b91c1c;
+            --danger-light: #fee2e2;
+            --info: #1d4ed8;
+            --info-light: #dbeafe;
+            --purple: #6d28d9;
+            --purple-light: #ede9fe;
+            --teal: #0f766e;
+            --shadow-xs: 0 0 0 1px rgba(0, 0, 0, 0.03);
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.03);
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05), 0 1px 4px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 24px 56px rgba(0, 0, 0, 0.1), 0 8px 20px rgba(0, 0, 0, 0.05);
+            --shadow-nav: 0 12px 32px rgba(11, 94, 100, 0.15), 0 4px 8px rgba(0, 0, 0, 0.05);
+            --shadow-card: 0 2px 8px rgba(13, 92, 99, 0.04), 0 0 1px rgba(13, 92, 99, 0.08);
+            --shadow-card-hover: 0 12px 32px rgba(13, 92, 99, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+            --radius-xs: 6px;
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-2xl: 28px;
+            --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --font-heading: 'Tajawal', 'Cairo', sans-serif;
+            --font-body: 'Tajawal', 'Cairo', sans-serif;
+            --font-mono: 'Readex Pro', monospace;
+            --max-width: 1200px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 15px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, #eef1f5 0%, #f5f7fa 50%, #f8fafc 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            letter-spacing: -0.1px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(13, 92, 99, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(196, 155, 60, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(13, 92, 99, 0.015) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            animation: bgPulse 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { opacity: 0.8; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 20px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        @media print {
+            body { background: #fff !important; font-size: 12px; color: #000 !important; }
+            body::before, body::after { display: none !important; }
+            .no-print, .nav-tabs, .btn, .toast-container, .action-bar, .row-actions, .add-row-btn, .header-actions,
+            .tab-content>.tab-pane:not(.active), .badge-status-nav, .filter-task-btn, .empty-state button,
+            .report-selector, .report-actions, .meeting-select-card, .skeleton { display: none !important; }
+            .tab-pane { display: block !important; opacity: 1 !important; position: static !important; }
+            .report-printable { display: block !important; }
+            .card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; break-inside: avoid; margin-bottom: 10px !important; border-radius: 4px !important; background: #fff !important; }
+            .report-header { background: #fff !important; color: #000 !important; border-bottom: 3px double #0d5c63 !important; }
+            table { font-size: 10px; } th { background: #f1f5f9 !important; color: #000 !important; }
+            input, textarea, select { border: none !important; background: transparent !important; padding: 3px 0 !important; font-size: 11px !important; color: #000 !important; }
+        }
+
+        .container { max-width: var(--max-width); margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+        /* Glassmorphism Header */
+        .main-header {
+            background: linear-gradient(135deg, rgba(10, 71, 77, 0.95) 0%, rgba(12, 89, 96, 0.92) 50%, rgba(13, 92, 99, 0.95) 100%);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            color: #fff; 
+            padding: 24px 0; 
+            box-shadow: 0 8px 32px rgba(11, 94, 100, 0.2), 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: all var(--transition);
+        }
+        .main-header.scrolled {
+            padding: 16px 0;
+            box-shadow: 0 12px 40px rgba(11, 94, 100, 0.25);
+        }
+        .main-header .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+        .header-brand { display: flex; align-items: center; gap: 18px; }
+        .header-icon {
+            width: 56px; height: 56px; 
+            background: rgba(255,255,255,0.1); 
+            border-radius: var(--radius-md);
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 28px; flex-shrink: 0;
+            border: 1.5px solid rgba(255,255,255,0.2); 
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            transition: transform var(--transition-fast);
+        }
+        .header-brand:hover .header-icon { transform: scale(1.05) rotate(-3deg); }
+        .header-info h1 { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; letter-spacing: -0.3px; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .header-info .subtitle { font-size: 0.82rem; opacity: 0.85; font-weight: 500; margin-top: 2px; }
+
+        /* Enhanced Buttons */
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; 
+            padding: 11px 22px; border-radius: 50px;
+            font-family: var(--font-body); font-weight: 600; font-size: 0.88rem; 
+            cursor: pointer; border: none;
+            transition: all var(--transition); 
+            text-decoration: none; white-space: nowrap; 
+            letter-spacing: 0.2px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.15), transparent);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+        .btn:hover::after { opacity: 1; }
+        .btn:active { transform: scale(0.96) translateY(1px); }
+        .btn-primary { 
+            background: linear-gradient(135deg, #d4a83a 0%, #c49b3c 40%, #b8892e 100%); 
+            color: #3d2808; 
+            box-shadow: 0 4px 16px rgba(196,155,60,0.35), 0 1px 3px rgba(0,0,0,0.1); 
+            font-weight: 700; 
+        }
+        .btn-primary:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 28px rgba(196,155,60,0.45), 0 2px 6px rgba(0,0,0,0.1); 
+        }
+        .btn-outline { 
+            background: rgba(255,255,255,0.08); 
+            border: 1.5px solid rgba(255,255,255,0.35); 
+            color: #fff; 
+            font-weight: 500; 
+            backdrop-filter: blur(8px);
+        }
+        .btn-outline:hover { 
+            background: rgba(255,255,255,0.15); 
+            border-color: rgba(255,255,255,0.6); 
+            transform: translateY(-1px);
+        }
+        .btn-sm { padding: 8px 18px; font-size: 0.82rem; }
+        .btn-xs { padding: 6px 14px; font-size: 0.76rem; }
+        .btn-success { 
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); 
+            color: #fff; 
+            box-shadow: 0 4px 16px rgba(21, 128, 61, 0.25);
+        }
+        .btn-success:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(21, 128, 61, 0.35); }
+        .btn-ghost { 
+            background: var(--surface); 
+            color: var(--text-secondary); 
+            border: 1.5px solid var(--border); 
+            box-shadow: var(--shadow-xs);
+        }
+        .btn-ghost:hover { 
+            border-color: var(--primary); 
+            color: var(--primary); 
+            background: var(--primary-surface);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(185, 28, 28, 0.2);
+        }
+        .btn-danger:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(185, 28, 28, 0.3); }
+
+        /* Floating Navigation Tabs */
+        .nav-tabs-wrapper { 
+            margin: -36px 0 32px; 
+            position: relative; 
+            z-index: 60; 
+            animation: slideDown 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s both;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-tabs { 
+            display: flex; gap: 6px; 
+            background: rgba(255, 255, 255, 0.85); 
+            border-radius: var(--radius-xl); 
+            padding: 7px 8px; 
+            box-shadow: var(--shadow-nav); 
+            overflow-x: auto; 
+            border: 1px solid rgba(255,255,255,0.6);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+        }
+        .nav-tab { 
+            flex: 1; min-width: fit-content; 
+            padding: 14px 24px; 
+            text-align: center; 
+            border-radius: 40px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            font-size: 0.9rem; 
+            transition: all var(--transition); 
+            color: var(--text-secondary); 
+            border: none; 
+            background: transparent; 
+            font-family: var(--font-body); 
+            white-space: nowrap; 
+            position: relative;
+        }
+        .nav-tab:hover { 
+            color: var(--primary); 
+            background: var(--primary-surface); 
+            transform: translateY(-1px);
+        }
+        .nav-tab.active { 
+            background: linear-gradient(135deg, #0d5c63 0%, #0a4f55 100%); 
+            color: #fff; 
+            box-shadow: 0 6px 20px rgba(11,94,100,0.35); 
+            font-weight: 700;
+            transform: translateY(-1px);
+        }
+        .nav-tab .badge-status-nav { 
+            display: inline-flex; align-items: center; justify-content: center; 
+            min-width: 24px; height: 24px; 
+            background: rgba(255,255,255,0.2); 
+            color: inherit; 
+            font-size: 0.72rem; 
+            padding: 0 7px; 
+            border-radius: 20px; 
+            margin-right: 6px; 
+            font-weight: 700;
+            transition: all var(--transition-fast);
+        }
+        .nav-tab.active .badge-status-nav { background: rgba(255,255,255,0.25); }
+
+        /* Tab Content with enhanced animations */
+        .tab-content { position: relative; min-height: 300px; }
+        .tab-pane { display: none; }
+        .tab-pane.active { 
+            display: block; 
+            animation: fadeSlideUp 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        @keyframes fadeSlideUp { 
+            from { opacity: 0; transform: translateY(24px) scale(0.98); } 
+            to { opacity: 1; transform: translateY(0) scale(1); } 
+        }
+
+        /* Enhanced Cards */
+        .card { 
+            background: var(--surface); 
+            border-radius: var(--radius-lg); 
+            padding: 28px 32px; 
+            margin-bottom: 20px; 
+            box-shadow: var(--shadow-card); 
+            border: 1px solid var(--border-light); 
+            transition: all var(--transition); 
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+        .card:hover { 
+            box-shadow: var(--shadow-card-hover); 
+            border-color: var(--border); 
+            transform: translateY(-2px);
+        }
+        .card:hover::before { opacity: 0.6; }
+        .card-header { 
+            display: flex; align-items: center; gap: 16px; 
+            margin-bottom: 24px; 
+            padding-bottom: 18px; 
+            border-bottom: 2px solid var(--border-light); 
+        }
+        .card-header .icon-circle { 
+            width: 48px; height: 48px; 
+            border-radius: var(--radius); 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 1.4rem; flex-shrink: 0;
+            transition: all var(--transition-fast);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .card:hover .card-header .icon-circle { transform: scale(1.08) rotate(-3deg); }
+        .icon-teal { background: var(--primary-surface); color: var(--primary); border: 1.5px solid var(--primary-light); }
+        .icon-gold { background: var(--accent-surface); color: #8b6914; border: 1.5px solid var(--accent-light); }
+        .icon-green { background: var(--success-surface); color: var(--success); border: 1.5px solid var(--success-light); }
+        .icon-red { background: var(--danger-light); color: var(--danger); border: 1.5px solid #fecaca; }
+        .icon-warning { background: var(--warning-light); color: var(--warning); border: 1.5px solid #fde68a; }
+        .icon-purple { background: var(--purple-light); color: var(--purple); border: 1.5px solid #ddd6fe; }
+        .card-header h3 { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 0; }
+        .card-header .section-number { 
+            font-size: 0.76rem; color: var(--text-muted); font-weight: 500; 
+            font-family: var(--font-mono); 
+            background: var(--surface-alt);
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-top: 4px;
+            display: inline-block;
+        }
+        .meeting-number-badge {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(196, 155, 60, 0.3);
+        }
+
+        /* Enhanced Form Grid */
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; position: relative; }
+        .form-group label { 
+            font-weight: 700; font-size: 0.78rem; color: var(--text-secondary); 
+            text-transform: uppercase; 
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .form-group label::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--primary);
+            opacity: 0.5;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            padding: 12px 16px; 
+            border: 2px solid var(--border); 
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body); 
+            font-size: 0.92rem; 
+            transition: all var(--transition); 
+            background: var(--surface-alt); 
+            color: var(--text); 
+            width: 100%;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .form-group input:hover, .form-group textarea:hover, .form-group select:hover {
+            border-color: var(--border-focus);
+            background: #fff;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { 
+            outline: none; 
+            border-color: var(--primary); 
+            box-shadow: 0 0 0 4px rgba(13, 92, 99, 0.08), 0 1px 2px rgba(0,0,0,0.04); 
+            background: #fff; 
+        }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: var(--text-placeholder); }
+        .project-manager-input { 
+            border: none; 
+            border-bottom: 2px dashed var(--border-focus); 
+            padding: 6px 12px; 
+            font-size: 1.05rem; 
+            font-weight: 700; 
+            min-width: 220px; 
+            background: transparent; 
+            color: var(--text); 
+            text-align: center; 
+            border-radius: 0;
+            transition: all var(--transition);
+        }
+        .project-manager-input:focus {
+            border-bottom-style: solid;
+            border-bottom-color: var(--primary);
+            box-shadow: none;
+            background: rgba(13, 92, 99, 0.02);
+            border-radius: var(--radius-xs);
+        }
+
+        /* Enhanced Tables */
+        .table-wrapper { 
+            overflow-x: auto; 
+            border-radius: var(--radius); 
+            border: 1px solid var(--border-light); 
+            background: #fff; 
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+        }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.86rem; min-width: 680px; }
+        table th, table td { padding: 14px 16px; text-align: right; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+        table th { 
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); 
+            font-weight: 700; color: var(--text-secondary); 
+            font-size: 0.76rem; text-transform: uppercase; 
+            letter-spacing: 0.8px; white-space: nowrap; 
+            border-bottom: 2px solid var(--border); 
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        table tbody tr { 
+            transition: all var(--transition-fast); 
+            background: #fff; 
+        }
+        table tbody tr:nth-child(even) { background: #fafbfc; }
+        table tbody tr:hover { 
+            background: var(--primary-surface); 
+            transform: scale(1.002);
+            box-shadow: 0 2px 8px rgba(13, 92, 99, 0.04);
+            z-index: 2;
+            position: relative;
+        }
+        table input, table textarea, table select { 
+            width: 100%; 
+            border: 1.5px solid transparent; 
+            padding: 10px 12px; 
+            border-radius: 8px; 
+            font-family: var(--font-body); 
+            font-size: 0.85rem; 
+            background: transparent; 
+            transition: all var(--transition-fast); 
+            min-width: 70px; 
+            color: var(--text); 
+        }
+        table input:hover, table textarea:hover, table select:hover { 
+            border-color: var(--border-focus); 
+            background: #fff; 
+        }
+        table input:focus, table textarea:focus, table select:focus { 
+            outline: none; 
+            border-color: var(--primary); 
+            background: #fff; 
+            box-shadow: 0 0 0 3px rgba(13,92,99,0.06); 
+        }
+
+        /* Add Row Button */
+        .add-row-btn { 
+            display: inline-flex; align-items: center; gap: 8px; 
+            padding: 10px 20px; margin-top: 14px; 
+            background: var(--surface); 
+            color: var(--primary); 
+            border: 2px dashed var(--primary-light); 
+            border-radius: 40px; 
+            cursor: pointer; 
+            font-family: var(--font-body); 
+            font-weight: 600; 
+            font-size: 0.84rem; 
+            transition: all var(--transition); 
+            box-shadow: var(--shadow-xs);
+        }
+        .add-row-btn:hover { 
+            background: var(--primary); 
+            color: #fff; 
+            border-style: solid; 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(13, 92, 99, 0.2);
+        }
+        .add-row-btn:active { transform: scale(0.96); }
+
+        /* Delete Button */
+        .row-delete-btn { 
+            width: 34px; height: 34px; 
+            border-radius: 50%; 
+            border: 1.5px solid var(--border); 
+            background: #fff; 
+            color: #ef4444; 
+            cursor: pointer; 
+            font-size: 1.2rem; 
+            transition: all var(--transition-fast); 
+            display: inline-flex; align-items: center; justify-content: center; 
+            font-weight: 700; 
+            box-shadow: var(--shadow-xs);
+        }
+        .row-delete-btn:hover { 
+            background: #ef4444; 
+            color: #fff; 
+            border-color: #ef4444;
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Enhanced Status Badges */
+        .badge-status { 
+            display: inline-flex; align-items: center; gap: 6px; 
+            padding: 6px 14px; 
+            border-radius: 24px; 
+            font-size: 0.76rem; 
+            font-weight: 700; 
+            white-space: nowrap;
+            border: 1px solid transparent;
+            transition: all var(--transition-fast);
+        }
+        .badge-status:hover { transform: scale(1.05); }
+        .badge-status::before { 
+            content: ''; 
+            width: 8px; height: 8px; 
+            border-radius: 50%; 
+            flex-shrink: 0;
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.5);
+        }
+        .status-completed { background: var(--success-light); color: #14532d; border-color: #bbf7d0; } 
+        .status-completed::before { background: #22c55e; box-shadow: 0 0 0 2px #dcfce7; }
+        .status-in-progress { background: var(--info-light); color: #1e3a8a; border-color: #bfdbfe; } 
+        .status-in-progress::before { background: #3b82f6; box-shadow: 0 0 0 2px #dbeafe; }
+        .status-not-started { background: #f1f5f9; color: #475569; border-color: #e2e8f0; } 
+        .status-not-started::before { background: #94a3b8; box-shadow: 0 0 0 2px #f1f5f9; }
+        .status-delayed { background: var(--danger-light); color: #7f1d1d; border-color: #fecaca; } 
+        .status-delayed::before { background: #ef4444; box-shadow: 0 0 0 2px #fee2e2; }
+        .status-cancelled { background: var(--purple-light); color: #581c87; border-color: #ddd6fe; } 
+        .status-cancelled::before { background: #8b5cf6; box-shadow: 0 0 0 2px #ede9fe; }
+        .status-upcoming { background: #fef3c7; color: #78350f; border-color: #fde68a; }
+        .status-upcoming::before { background: #f59e0b; box-shadow: 0 0 0 2px #fef3c7; }
+
+        /* Enhanced Signature Block */
+        .signature-block { 
+            display: flex; gap: 32px; flex-wrap: wrap; justify-content: space-between; 
+            margin-top: 16px; 
+        }
+        .signature-item { 
+            flex: 1; min-width: 200px; text-align: center; 
+            padding: 16px; 
+            background: var(--surface-alt);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-light);
+            transition: all var(--transition);
+        }
+        .signature-item:hover {
+            border-color: var(--border-focus);
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-2px);
+        }
+        .signature-item .sig-label { 
+            font-weight: 700; margin-bottom: 12px; 
+            color: var(--text); 
+            font-family: var(--font-heading); 
+            font-size: 0.9rem; 
+        }
+        .signature-item .sig-line { 
+            border-bottom: 2.5px dashed #cbd5e1; 
+            height: 56px; margin: 12px 0; 
+            position: relative; 
+            border-radius: 2px;
+            transition: all var(--transition);
+        }
+        .signature-item:hover .sig-line {
+            border-bottom-style: solid;
+            border-bottom-color: var(--primary);
+        }
+        .signature-item .sig-name { 
+            font-weight: 600; color: var(--text-secondary); 
+            font-size: 0.86rem; margin-top: 8px; 
+            min-height: 24px;
+        }
+
+        /* Enhanced Toast Notifications */
+        .toast-container { 
+            position: fixed; bottom: 28px; left: 28px; 
+            z-index: 9999; 
+            display: flex; flex-direction: column; gap: 12px; 
+        }
+        .toast { 
+            padding: 16px 24px; 
+            border-radius: var(--radius-md); 
+            color: #fff; 
+            font-weight: 600; 
+            font-family: var(--font-body); 
+            box-shadow: var(--shadow-xl); 
+            animation: slideInToast 0.4s cubic-bezier(0.22, 0.61, 0.36, 1); 
+            font-size: 0.88rem; 
+            max-width: 420px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+        }
+        .toast::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3px;
+            background: rgba(255,255,255,0.3);
+            animation: toastProgress 3s linear forwards;
+        }
+        @keyframes toastProgress {
+            from { transform: scaleX(1); }
+            to { transform: scaleX(0); }
+        }
+        .toast-success { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
+        .toast-error { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+        .toast-info { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); }
+        @keyframes slideInToast { 
+            from { transform: translateX(140%) scale(0.9); opacity: 0; } 
+            to { transform: translateX(0) scale(1); opacity: 1; } 
+        }
+
+        /* Enhanced Empty States */
+        .empty-state { 
+            text-align: center; padding: 56px 24px; color: var(--text-muted); 
+        }
+        .empty-state .empty-icon { 
+            font-size: 5rem; margin-bottom: 20px; opacity: 0.35; 
+            display: block; 
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .empty-state p { font-size: 1rem; font-weight: 500; }
+        .empty-state button { margin-top: 16px; }
+
+        /* Skeleton Loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+            background-size: 200% 100%;
+            animation: skeletonShimmer 1.5s infinite;
+            border-radius: 6px;
+        }
+        @keyframes skeletonShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Report specific styles */
+        .report-printable { display: none; }
+        .report-header {
+            background: linear-gradient(135deg, #f8fafc 0%, #fff 100%);
+            padding: 24px 0;
+            border-bottom: 3px double var(--primary);
+            margin-bottom: 28px;
+            text-align: center;
+            position: relative;
+        }
+        .report-header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px; left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        .report-header h1 { font-size: 1.7rem; color: var(--primary); margin: 0; font-weight: 800; }
+        .report-header .subtitle { font-size: 0.92rem; color: var(--text-secondary); margin-top: 6px; }
+        .report-section { margin-bottom: 24px; }
+        .report-section h2 { 
+            font-size: 1.15rem; font-weight: 700; color: var(--primary-dark); 
+            border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .report-section h2::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        .report-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+        .report-table th, .report-table td { border: 1px solid #ddd; padding: 10px 12px; text-align: right; }
+        .report-table th { background: #f4f6f8; font-weight: 700; }
+        .signature-block.report-sigs { margin-top: 36px; border-top: 2px solid #eee; padding-top: 24px; }
+        .meeting-select-card { 
+            background: var(--surface); 
+            border-radius: var(--radius-lg); 
+            padding: 24px; margin-bottom: 24px; 
+            box-shadow: var(--shadow-sm); 
+            display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+            border: 1px solid var(--border-light);
+            transition: all var(--transition);
+        }
+        .meeting-select-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--border);
+        }
+        .meeting-select-card label { font-weight: 700; color: var(--text-secondary); font-size: 0.9rem; }
+        .meeting-select-card select { 
+            padding: 12px 18px; 
+            border: 2px solid var(--border); 
+            border-radius: var(--radius-sm); 
+            font-family: var(--font-body); 
+            font-size: 0.92rem; 
+            background: var(--surface-alt); 
+            min-width: 280px;
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .meeting-select-card select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(13, 92, 99, 0.08);
+            background: #fff;
+        }
+
+        /* Action Bar */
+        .action-bar {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            padding: 20px 0;
+            margin-top: 8px;
+            border-top: 2px solid var(--border-light);
+        }
+
+        /* Filter Buttons */
+        .filter-task-btn {
+            padding: 8px 16px;
+            border-radius: 40px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .filter-task-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-surface);
+            transform: translateY(-1px);
+        }
+        .filter-task-btn.active {
+            background: linear-gradient(135deg, #0d5c63 0%, #0a4f55 100%);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(11, 94, 100, 0.25);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 0 16px; }
+            .nav-tab { padding: 12px 14px; font-size: 0.76rem; }
+            .card { padding: 20px 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .header-info h1 { font-size: 1.1rem; }
+            .signature-block { flex-direction: column; gap: 16px; }
+            .signature-item { min-width: 100%; }
+            .action-bar { justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .main-header .container { flex-direction: column; text-align: center; }
+            .header-brand { flex-direction: column; }
+            .header-actions { width: 100%; justify-content: center; }
+        }
+
+        /* Entrance animations for cards */
+        .card {
+            animation: cardEntrance 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+        }
+        .card:nth-child(1) { animation-delay: 0.05s; }
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.15s; }
+        .card:nth-child(4) { animation-delay: 0.2s; }
+        .card:nth-child(5) { animation-delay: 0.25s; }
+        .card:nth-child(6) { animation-delay: 0.3s; }
+        .card:nth-child(7) { animation-delay: 0.35s; }
+        .card:nth-child(8) { animation-delay: 0.4s; }
+        .card:nth-child(9) { animation-delay: 0.45s; }
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header" id="mainHeader">
+        <div class="container">
+            <div class="header-brand">
+                <div class="header-icon">📋</div>
+                <div class="header-info">
+                    <h1>سجل الاجتماعات</h1>
+                    <div class="subtitle">${esc(m.projectName || 'نظام إدارة الحجر الصحي ومعمل الرقابة على الأغذية')} — ${esc(m.entity || 'قطاع البحر الأحمر')}</div>
+                </div>
+            </div>
+            <div class="header-actions no-print">
+                <button class="btn btn-outline btn-sm" onclick="printReport()">🖨️ طباعة التقرير</button>
+                <button class="btn btn-outline btn-sm" onclick="exportAllData()">📥 تصدير</button>
+                <button class="btn btn-outline btn-sm" onclick="importDataPrompt()">📤 استيراد</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" style="padding-top:8px;">
+        <div class="nav-tabs-wrapper no-print">
+            <nav class="nav-tabs" id="navTabs">
+                <button class="nav-tab active" data-tab="tab-form">📝 نموذج الاجتماع</button>
+                <button class="nav-tab" data-tab="tab-log">📊 سجل الاجتماعات <span class="badge-status-nav" id="meetingCountBadge">0</span></button>
+                <button class="nav-tab" data-tab="tab-tasks">✅ سجل المهام <span class="badge-status-nav" id="taskCountBadge">0</span></button>
+                <button class="nav-tab" data-tab="tab-report">📄 تقرير الاجتماع</button>
+            </nav>
+        </div>
+
+        <div class="tab-content">
+            <!-- ═══════════ FORM TAB ═══════════ -->
+            <div class="tab-pane active" id="tab-form">
+                <form id="meetingForm" autocomplete="off">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="icon-circle icon-teal">🏢</div>
+                            <div>
+                                <h3>معلومات المشروع</h3>
+                                <span class="section-number">Project Information</span>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>اسم المشروع</label>
+                                <input type="text" id="projectName" placeholder="اسم المشروع" value="نظام إدارة الحجر الصحي ومعمل الرقابة على الأغذية">
+                            </div>
+                            <div class="form-group">
+                                <label>الجهة</label>
+                                <input type="text" id="entity" placeholder="الجهة / القطاع" value="إدارة الحجر الصحي — قطاع البحر الأحمر">
+                            </div>
+                            <div class="form-group" style="grid-column:1/-1;max-width:420px;">
+                                <label>مدير المشروع</label>
+                                <input type="text" id="projectManager" class="project-manager-input" placeholder="اكتب اسم مدير المشروع هنا">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="icon-circle icon-teal">📅</div>
+                            <div>
+                                <h3>معلومات الاجتماع</h3>
+                                <span class="section-number">الاجتماع رقم <strong id="displayMeetingNumber" class="meeting-number-badge">001</strong></span>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>رقم الاجتماع</label>
+                                <input type="text" id="meetingNumber" value="001">
+                            </div>
+                            <div class="form-group">
+                                <label>التاريخ</label>
+                                <input type="date" id="meetingDate">
+                            </div>
+                            <div class="form-group">
+                                <label>الوقت</label>
+                                <input type="time" id="meetingTime">
+                            </div>
+                            <div class="form-group">
+                                <label>المكان</label>
+                                <input type="text" id="meetingLocation" placeholder="مكان الاجتماع">
+                            </div>
+                            <div class="form-group">
+                                <label>رئيس الاجتماع</label>
+                                <input type="text" id="chairperson" placeholder="اسم رئيس الاجتماع">
+                            </div>
+                            <div class="form-group">
+                                <label>مقرر الاجتماع</label>
+                                <input type="text" id="secretary" placeholder="اسم مقرر الاجتماع">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="icon-circle icon-teal">👥</div>
+                            <h3>الحضور</h3>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="attendeesTable">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>الاسم</th>
+                                        <th>الوظيفة</th>
+                                        <th>التوقيع</th>
+                                        <th class="no-print" style="width:48px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td><input type="text" placeholder="الاسم"></td>
+                                        <td><input type="text" placeholder="الوظيفة"></td>
+                                        <td><input type="text" placeholder="توقيع (عند الطباعة)"></td>
+                                        <td class="row-actions no-print">
+                                            <button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <button type="button" class="add-row-btn no-print" onclick="addAttendeeRow()">＋ إضافة حضور</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="icon-circle icon-gold">📋</div>
+                            <h3>جدول الأعمال</h3>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="agendaTable">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>البند</th>
+                                        <th class="no-print" style="width:48px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td><input type="text" placeholder="وصف البند" value="استعراض أهداف المشروع"></td>
+                                        <td class="row-actions no-print">
+                                            <button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td><input type="text" placeholder="وصف البند" value="مراجعة متطلبات النظام"></td>
+                                        <td class="row-actions no-print">
+                                            <button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td><input type="text" placeholder="وصف البند" value="تحديد نطاق العمل"></td>
+                                        <td class="row-actions no-print">
+                                            <button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <button type="button" class="add-row-btn no-print" onclick="addAgendaRow()">＋ إضافة بند</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="icon-circle icon-teal">💬</div>
+                            <h3>المناقشات</h3>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="discussionsTable">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>عنوان البند</th>
+                                        <th>وصف المناقشات</th>
+                                        <th class="no-print" style="width:48px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td><input type="text" placeholder="البند الأول" value="استعراض أهداف المشروع"></td>
+                                        <td><textarea placeholder="وصف المناقشات" rows="2"></textarea></td>
+                                        <td class="row-actions no-print">
+                                            <button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td><input type="text" placeholder="البند الثاني" value="مراجعة متطلبات النظام"></td>
+                                        <td><textarea placeholder="وصف المناقشات" rows="2"></textarea></td>
+                                        <td class="row-actions no-print">
+                                            <button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td><input type="text" placeholder="البند الثالث" value="تحديد نطاق العمل"></td>
+                                        <td><textarea placeholder="وصف المناقشات" rows="2"></textarea></td>
+                                        <td class="row-actions no-print">
+                                            <button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <button type="button" class="add-row-btn no-print" onclick="addDiscussionRow()">＋ إضافة مناقشة</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="icon-circle icon-green">✅</div>
+                            <h3>القرارات</h3>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="decisionsTable">
+                                <thead>
+                                    <tr>
+                                        <th>رقم</th>
+                                        <th>القرار</th>
+                                        <th>المسؤول</th>
+                                        <th>تاريخ التنفيذ</th>
+                                        <th class="no-print" style="width:48px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td><input type="text" placeholder="وصف القرار"></td>
+                                        <td><input type="text" placeholder="المسؤول"></td>
+                                        <td><input type="date"></td>
+                                        <td class="row-actions no-print">
+                                            <button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <button type="button" class="add-row-btn no-print" onclick="addDecisionRow()">＋ إضافة قرار</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="icon-circle icon-warning">📌</div>
+                            <h3>المهام المكلفة</h3>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="tasksTable">
+                                <thead>
+                                    <tr>
+                                        <th>المهمة</th>
+                                        <th>المسؤول</th>
+                                        <th>تاريخ البدء</th>
+                                        <th>تاريخ الانتهاء</th>
+                                        <th>الحالة</th>
+                                        <th class="no-print" style="width:48px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><input type="text" placeholder="وصف المهمة"></td>
+                                        <td><input type="text" placeholder="المسؤول"></td>
+                                        <td><input type="date"></td>
+                                        <td><input type="date"></td>
+                                        <td>
+                                            <select>
+                                                <option value="لم تبدأ">لم تبدأ</option>
+                                                <option value="قيد التنفيذ">قيد التنفيذ</option>
+                                                <option value="مكتملة">مكتملة</option>
+                                                <option value="متأخرة">متأخرة</option>
+                                                <option value="ملغاة">ملغاة</option>
+                                            </select>
+                                        </td>
+                                        <td class="row-actions no-print">
+                                            <button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <button type="button" class="add-row-btn no-print" onclick="addTaskRow()">＋ إضافة مهمة</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="icon-circle icon-red">⚠️</div>
+                            <h3>المخاطر والملاحظات</h3>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="risksTable">
+                                <thead>
+                                    <tr>
+                                        <th>الملاحظة أو الخطر</th>
+                                        <th>التأثير</th>
+                                        <th>الإجراء المطلوب</th>
+                                        <th class="no-print" style="width:48px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><input type="text" placeholder="الملاحظة أو الخطر"></td>
+                                        <td><input type="text" placeholder="التأثير"></td>
+                                        <td><input type="text" placeholder="الإجراء المطلوب"></td>
+                                        <td class="row-actions no-print">
+                                            <button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <button type="button" class="add-row-btn no-print" onclick="addRiskRow()">＋ إضافة ملاحظة</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="icon-circle icon-purple">📆</div>
+                            <h3>الاجتماع القادم</h3>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>التاريخ</label>
+                                <input type="date" id="nextMeetingDate">
+                            </div>
+                            <div class="form-group">
+                                <label>الوقت</label>
+                                <input type="time" id="nextMeetingTime">
+                            </div>
+                            <div class="form-group">
+                                <label>المكان</label>
+                                <input type="text" id="nextMeetingLocation" placeholder="مكان الاجتماع القادم">
+                            </div>
+                            <div class="form-group">
+                                <label>الموضوع</label>
+                                <input type="text" id="nextMeetingTopic" placeholder="موضوع الاجتماع القادم">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="icon-circle icon-gold">✍️</div>
+                            <h3>التوقيعات</h3>
+                        </div>
+                        <div class="signature-block">
+                            <div class="signature-item">
+                                <div class="sig-label">رئيس الاجتماع</div>
+                                <div class="sig-line"></div>
+                                <div class="sig-name" id="sigChairperson">____________________</div>
+                            </div>
+                            <div class="signature-item">
+                                <div class="sig-label">مقرر الاجتماع</div>
+                                <div class="sig-line"></div>
+                                <div class="sig-name" id="sigSecretary">____________________</div>
+                            </div>
+                            <div class="signature-item">
+                                <div class="sig-label">التاريخ</div>
+                                <div class="sig-line"></div>
+                                <div class="sig-name" id="sigDate">___ / ___ / _____</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-bar no-print">
+                        <button type="button" class="btn btn-ghost" onclick="resetForm()">🔄 نموذج جديد</button>
+                        <button type="button" class="btn btn-success" onclick="saveMeeting()">💾 حفظ الاجتماع</button>
+                        <button type="button" class="btn btn-primary" onclick="printMeeting()">🖨️ طباعة الاجتماع</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ═══════════ MEETINGS LOG TAB ═══════════ -->
+            <div class="tab-pane" id="tab-log">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-circle icon-teal">📊</div>
+                        <h3>سجل متابعة الاجتماعات</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="meetingsLogTable">
+                            <thead>
+                                <tr>
+                                    <th>رقم الاجتماع</th>
+                                    <th>التاريخ</th>
+                                    <th>عدد الحضور</th>
+                                    <th>عدد القرارات</th>
+                                    <th>الحالة</th>
+                                    <th class="no-print">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════ TASKS LOG TAB ═══════════ -->
+            <div class="tab-pane" id="tab-tasks">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-circle icon-warning">✅</div>
+                        <h3>سجل متابعة المهام</h3>
+                    </div>
+                    <div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+                        <button class="filter-task-btn active" data-filter="all">الكل</button>
+                        <button class="filter-task-btn" data-filter="لم تبدأ">لم تبدأ</button>
+                        <button class="filter-task-btn" data-filter="قيد التنفيذ">قيد التنفيذ</button>
+                        <button class="filter-task-btn" data-filter="مكتملة">مكتملة</button>
+                        <button class="filter-task-btn" data-filter="متأخرة">متأخرة</button>
+                        <button class="filter-task-btn" data-filter="ملغاة">ملغاة</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="tasksLogTable">
+                            <thead>
+                                <tr>
+                                    <th>رقم المهمة</th>
+                                    <th>الوصف</th>
+                                    <th>المسؤول</th>
+                                    <th>تاريخ الاستحقاق</th>
+                                    <th>الحالة</th>
+                                    <th>الاجتماع</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════════ MEETING REPORT TAB ═══════════ -->
+            <div class="tab-pane" id="tab-report">
+                <div class="meeting-select-card no-print">
+                    <label for="reportMeetingSelect">اختر الاجتماع لعرض التقرير:</label>
+                    <select id="reportMeetingSelect" onchange="generateReport()">
+                        <option value="">-- اختر اجتماعاً --</option>
+                    </select>
+                    <button class="btn btn-sm btn-primary" onclick="printReport()" style="margin-right:auto;">🖨️ طباعة التقرير</button>
+                </div>
+                <div id="reportContent">
+                    <div class="empty-state">
+                        <span class="empty-icon">📄</span>
+                        <p>الرجاء اختيار اجتماع لعرض تقرير المحضر.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="handleImportFile(event)">
+
+    <script>
+        (function() {
+            const STORAGE_KEY = 'meeting_system_data_v2';
+            let meetings = [];
+            let currentMeetingId = null;
+            let globalTaskCounter = 1;
+            let activeFilter = 'all';
+
+            const $ = (sel) => document.querySelector(sel);
+            const $$ = (sel) => document.querySelectorAll(sel);
+
+            // ── INIT ──────────────────────────
+            function init() {
+                loadData();
+                updateBadges();
+                setupNavTabs();
+                setupAutoUpdateSignatures();
+                setupFilterButtons();
+                setupHeaderScroll();
+                setDefaultDates();
+                autoGenerateMeetingNumber();
+                document.addEventListener('input', function(e) {
+                    if (['chairperson','secretary','meetingDate'].includes(e.target.id)) updateSignatureBlock();
+                    if (e.target.id === 'meetingNumber') $('#displayMeetingNumber').textContent = e.target.value || '___';
+                });
+                populateReportSelector();
+            }
+
+            function setupHeaderScroll() {
+                const header = $('#mainHeader');
+                let ticking = false;
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            if (window.scrollY > 10) {
+                                header.classList.add('scrolled');
+                            } else {
+                                header.classList.remove('scrolled');
+                            }
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                });
+            }
+
+            function setDefaultDates() {
+                if (!$('#meetingDate').value) $('#meetingDate').value = new Date().toISOString().split('T')[0];
+                updateSignatureBlock();
+            }
+            function autoGenerateMeetingNumber() {
+                const maxNum = meetings.length === 0 ? 0 : Math.max(...meetings.map(m => parseInt(m.meetingNumber) || 0), 0);
+                $('#meetingNumber').value = String(maxNum + 1).padStart(3, '0');
+                $('#displayMeetingNumber').textContent = $('#meetingNumber').value;
+            }
+
+            // ── DATA ─────────────────────────
+            function loadData() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) { const d = JSON.parse(raw); meetings = d.meetings || []; globalTaskCounter = d.globalTaskCounter || 1; }
+                } catch(e) { meetings = []; globalTaskCounter = 1; }
+                updateBadges(); renderMeetingsLog(); renderTasksLog(); populateReportSelector();
+            }
+            function saveData() {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ meetings, globalTaskCounter, lastSaved: new Date().toISOString() })); }
+                catch(e) { showToast('خطأ في حفظ البيانات', 'error'); }
+            }
+
+            function showToast(msg, type='info') {
+                const container = $('#toastContainer');
+                const toast = document.createElement('div');
+                toast.className = `toast toast-${type}`; toast.textContent = msg;
+                container.appendChild(toast);
+                setTimeout(() => { 
+                    toast.style.opacity='0'; 
+                    toast.style.transform='translateX(140%) scale(0.9)'; 
+                    toast.style.transition='0.4s cubic-bezier(0.4, 0, 0.2, 1)'; 
+                    setTimeout(()=>toast.remove(), 400); 
+                }, 3000);
+            }
+
+            // ── TABS ─────────────────────────
+            function setupNavTabs() {
+                $$('.nav-tab').forEach(tab => tab.addEventListener('click', function() { switchTab(this.getAttribute('data-tab')); }));
+            }
+            function switchTab(targetId) {
+                $$('.nav-tab').forEach(t => t.classList.remove('active'));
+                $$('.tab-pane').forEach(p => p.classList.remove('active'));
+                const tabBtn = document.querySelector(`.nav-tab[data-tab="${targetId}"]`);
+                const pane = document.getElementById(targetId);
+                if (tabBtn) tabBtn.classList.add('active');
+                if (pane) pane.classList.add('active');
+                if (targetId === 'tab-log') renderMeetingsLog();
+                if (targetId === 'tab-tasks') renderTasksLog();
+                if (targetId === 'tab-report') populateReportSelector();
+                if (targetId === 'tab-form') { updateSignatureBlock(); $('#displayMeetingNumber').textContent = $('#meetingNumber').value || '___'; }
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            }
+
+            function updateBadges() {
+                $('#meetingCountBadge').textContent = meetings.length;
+                $('#taskCountBadge').textContent = meetings.reduce((s,m) => s + (m.tasks || []).length, 0);
+            }
+
+            // ── SIGNATURES ───────────────────
+            function updateSignatureBlock() {
+                const chair = $('#chairperson').value.trim();
+                const sec = $('#secretary').value.trim();
+                const dateVal = $('#meetingDate').value;
+                $('#sigChairperson').textContent = chair || '____________________';
+                $('#sigSecretary').textContent = sec || '____________________';
+                if (dateVal) { 
+                    const p = dateVal.split('-'); 
+                    if(p.length===3) $('#sigDate').textContent = `${p[2]} / ${p[1]} / ${p[0]}`; 
+                }
+                else $('#sigDate').textContent = '___ / ___ / _____';
+            }
+            function setupAutoUpdateSignatures() { updateSignatureBlock(); }
+
+            // ── TABLE HELPERS ────────────────
+            function removeTableRow(btn) {
+                const row = btn.closest('tr'), tbody = row.closest('tbody');
+                if (tbody.querySelectorAll('tr').length <= 1) {
+                    row.querySelectorAll('input, textarea').forEach(el => { if(el.type==='date') el.value=''; else el.value=''; });
+                    const sel = row.querySelector('select'); if(sel) sel.selectedIndex=0; return;
+                }
+                row.style.transform = 'translateX(20px)';
+                row.style.opacity = '0';
+                setTimeout(() => {
+                    row.remove(); 
+                    renumberTableRows(tbody);
+                }, 200);
+            }
+            function renumberTableRows(tbody) {
+                tbody.querySelectorAll('tr').forEach((row,i) => {
+                    const fc = row.querySelector('td:first-child');
+                    if(fc && !fc.querySelector('input') && !fc.querySelector('textarea') && !fc.querySelector('select')) fc.textContent = i+1;
+                });
+            }
+
+            function addAttendeeRow(){ 
+                const tbody=document.querySelector('#attendeesTable tbody'); 
+                const tr=document.createElement('tr'); 
+                tr.style.animation = 'fadeSlideUp 0.3s ease';
+                tr.innerHTML=`<td>${tbody.querySelectorAll('tr').length+1}</td><td><input type="text" placeholder="الاسم"></td><td><input type="text" placeholder="الوظيفة"></td><td><input type="text" placeholder="توقيع"></td><td class="row-actions no-print"><button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button></td>`; 
+                tbody.appendChild(tr); 
+                tr.querySelector('input').focus(); 
+            }
+            function addAgendaRow(){ 
+                const tbody=document.querySelector('#agendaTable tbody'); 
+                const tr=document.createElement('tr'); 
+                tr.style.animation = 'fadeSlideUp 0.3s ease';
+                tr.innerHTML=`<td>${tbody.querySelectorAll('tr').length+1}</td><td><input type="text" placeholder="وصف البند"></td><td class="row-actions no-print"><button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button></td>`; 
+                tbody.appendChild(tr); 
+                tr.querySelector('input').focus(); 
+            }
+            function addDiscussionRow(){ 
+                const tbody=document.querySelector('#discussionsTable tbody'); 
+                const tr=document.createElement('tr'); 
+                tr.style.animation = 'fadeSlideUp 0.3s ease';
+                tr.innerHTML=`<td>${tbody.querySelectorAll('tr').length+1}</td><td><input type="text" placeholder="عنوان البند"></td><td><textarea placeholder="وصف المناقشات" rows="2"></textarea></td><td class="row-actions no-print"><button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button></td>`; 
+                tbody.appendChild(tr); 
+                tr.querySelector('input').focus(); 
+            }
+            function addDecisionRow(){ 
+                const tbody=document.querySelector('#decisionsTable tbody'); 
+                const tr=document.createElement('tr'); 
+                tr.style.animation = 'fadeSlideUp 0.3s ease';
+                tr.innerHTML=`<td>${tbody.querySelectorAll('tr').length+1}</td><td><input type="text" placeholder="وصف القرار"></td><td><input type="text" placeholder="المسؤول"></td><td><input type="date"></td><td class="row-actions no-print"><button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button></td>`; 
+                tbody.appendChild(tr); 
+                tr.querySelector('input').focus(); 
+            }
+            function addTaskRow(){ 
+                const tbody=document.querySelector('#tasksTable tbody'); 
+                const tr=document.createElement('tr'); 
+                tr.style.animation = 'fadeSlideUp 0.3s ease';
+                tr.innerHTML=`<td><input type="text" placeholder="وصف المهمة"></td><td><input type="text" placeholder="المسؤول"></td><td><input type="date"></td><td><input type="date"></td><td><select><option value="لم تبدأ">لم تبدأ</option><option value="قيد التنفيذ">قيد التنفيذ</option><option value="مكتملة">مكتملة</option><option value="متأخرة">متأخرة</option><option value="ملغاة">ملغاة</option></select></td><td class="row-actions no-print"><button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button></td>`; 
+                tbody.appendChild(tr); 
+                tr.querySelector('input').focus(); 
+            }
+            function addRiskRow(){ 
+                const tbody=document.querySelector('#risksTable tbody'); 
+                const tr=document.createElement('tr'); 
+                tr.style.animation = 'fadeSlideUp 0.3s ease';
+                tr.innerHTML=`<td><input type="text" placeholder="الملاحظة أو الخطر"></td><td><input type="text" placeholder="التأثير"></td><td><input type="text" placeholder="الإجراء المطلوب"></td><td class="row-actions no-print"><button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button></td>`; 
+                tbody.appendChild(tr); 
+                tr.querySelector('input').focus(); 
+            }
+
+            // ── SAVE / LOAD MEETING ──────────
+            function collectFormData() { 
+                const getTable = (id) => { 
+                    const rows = document.querySelectorAll(`#${id} tbody tr`); 
+                    const data = []; 
+                    rows.forEach(row => { 
+                        const inputs = row.querySelectorAll('input, textarea, select'); 
+                        const vals = []; 
+                        inputs.forEach(i => vals.push(i.value || '')); 
+                        if(vals.some(v=>v.trim())) data.push(vals); 
+                    }); 
+                    return data; 
+                };
+                const attData = getTable('attendeesTable').map(r => ({ name: r[0]||'', role: r[1]||'', signature: r[2]||'' }));
+                const agendaData = getTable('agendaTable').map(r => r[0]||'').filter(Boolean);
+                const discData = getTable('discussionsTable').map(r => ({ title: r[0]||'', description: r[1]||'' }));
+                const decData = getTable('decisionsTable').map((r,i) => ({ number: i+1, decision: r[0]||'', responsible: r[1]||'', implementationDate: r[2]||'' }));
+                const taskData = getTable('tasksTable').map(r => ({ description: r[0]||'', responsible: r[1]||'', startDate: r[2]||'', endDate: r[3]||'', status: r[4]||'لم تبدأ', taskNumber: '' }));
+                const riskData = getTable('risksTable').map(r => ({ note: r[0]||'', impact: r[1]||'', requiredAction: r[2]||'' }));
+                return {
+                    projectName: $('#projectName').value.trim() || 'نظام إدارة الحجر الصحي ومعمل الرقابة على الأغذية',
+                    entity: $('#entity').value.trim() || 'إدارة الحجر الصحي — قطاع البحر الأحمر',
+                    meetingNumber: $('#meetingNumber').value.trim()||'001', 
+                    meetingDate: $('#meetingDate').value, 
+                    meetingTime: $('#meetingTime').value,
+                    meetingLocation: $('#meetingLocation').value.trim(), 
+                    chairperson: $('#chairperson').value.trim(), 
+                    secretary: $('#secretary').value.trim(),
+                    projectManager: $('#projectManager').value.trim(), 
+                    attendees: attData, 
+                    agenda: agendaData, 
+                    discussions: discData,
+                    decisions: decData, 
+                    tasks: taskData, 
+                    risks: riskData,
+                    nextMeeting: { 
+                        date: $('#nextMeetingDate').value, 
+                        time: $('#nextMeetingTime').value, 
+                        location: $('#nextMeetingLocation').value.trim(), 
+                        topic: $('#nextMeetingTopic').value.trim() 
+                    },
+                    status: 'مكتمل', 
+                    createdAt: new Date().toISOString(), 
+                    updatedAt: new Date().toISOString()
+                };
+            }
+            function saveMeeting() {
+                const data = collectFormData();
+                if(!data.meetingDate) { showToast('يرجى إدخال تاريخ الاجتماع','error'); $('#meetingDate').focus(); return; }
+                if(!data.chairperson) { showToast('يرجى إدخال رئيس الاجتماع','error'); $('#chairperson').focus(); return; }
+                if(currentMeetingId) {
+                    const idx = meetings.findIndex(m=>m.id===currentMeetingId);
+                    if(idx>=0) { 
+                        data.id = currentMeetingId; 
+                        data.createdAt = meetings[idx].createdAt; 
+                        data.updatedAt = new Date().toISOString(); 
+                        meetings[idx]=data; 
+                        showToast('تم تحديث الاجتماع بنجاح ✅','success'); 
+                    }
+                } else {
+                    data.id = 'meeting_'+Date.now(); 
+                    data.tasks.forEach(t=>{ t.taskNumber='T-'+String(globalTaskCounter).padStart(3,'0'); globalTaskCounter++; });
+                    meetings.push(data); 
+                    currentMeetingId = data.id; 
+                    $('#meetingId').value = data.id; 
+                    showToast('تم حفظ الاجتماع بنجاح ✅','success');
+                }
+                saveData(); 
+                updateBadges(); 
+                renderMeetingsLog(); 
+                renderTasksLog(); 
+                populateReportSelector(); 
+                updateSignatureBlock();
+            }
+            function loadMeetingIntoForm(meetingId) {
+                const m = meetings.find(x=>x.id===meetingId); 
+                if(!m) return;
+                currentMeetingId = meetingId; 
+                $('#meetingId').value = meetingId;
+                $('#meetingNumber').value = m.meetingNumber||''; 
+                $('#displayMeetingNumber').textContent = m.meetingNumber||'___';
+                $('#meetingDate').value = m.meetingDate||''; 
+                $('#meetingTime').value = m.meetingTime||''; 
+                $('#meetingLocation').value = m.meetingLocation||'';
+                $('#projectName').value = m.projectName || '';
+                $('#entity').value = m.entity || '';
+                $('#chairperson').value = m.chairperson||''; 
+                $('#secretary').value = m.secretary||''; 
+                $('#projectManager').value = m.projectManager||'';
+                $('#nextMeetingDate').value = m.nextMeeting?.date||''; 
+                $('#nextMeetingTime').value = m.nextMeeting?.time||''; 
+                $('#nextMeetingLocation').value = m.nextMeeting?.location||''; 
+                $('#nextMeetingTopic').value = m.nextMeeting?.topic||'';
+                populateTable('attendeesTable', (m.attendees||[]).map(a=>[a.name,a.role,a.signature]),3);
+                populateTable('agendaTable', (m.agenda||[]).map(a=>[a]),1);
+                populateTable('discussionsTable', (m.discussions||[]).map(d=>[d.title,d.description]),2,'textarea');
+                populateTable('decisionsTable', (m.decisions||[]).map(d=>[d.decision,d.responsible,d.implementationDate]),3);
+                populateTable('tasksTable', (m.tasks||[]).map(t=>[t.description,t.responsible,t.startDate,t.endDate,t.status]),5,'select');
+                populateTable('risksTable', (m.risks||[]).map(r=>[r.note,r.impact,r.requiredAction]),3);
+                updateSignatureBlock(); 
+                switchTab('tab-form');
+            }
+            function populateTable(tableId, dataRows, numCols, lastColType='input') { 
+                const tbody = document.querySelector(`#${tableId} tbody`); 
+                if(!tbody) return;
+                tbody.innerHTML = ''; 
+                if(dataRows.length===0) { addEmptyRow(tbody,numCols,lastColType); return; }
+                dataRows.forEach((rd,i)=>{ 
+                    const tr=document.createElement('tr'); 
+                    tr.style.animation = 'fadeSlideUp 0.3s ease';
+                    tr.style.animationDelay = (i * 0.03) + 's';
+                    tr.style.animationFillMode = 'both';
+                    let h=`<td>${i+1}</td>`; 
+                    rd.forEach((val,j)=>{ 
+                        if(lastColType==='textarea' && j===rd.length-1 && numCols===2) h+=`<td><textarea rows="2">${esc(val||'')}</textarea></td>`; 
+                        else if(lastColType==='select' && j===rd.length-1 && numCols===5) h+=`<td><select>${['لم تبدأ','قيد التنفيذ','مكتملة','متأخرة','ملغاة'].map(s=>`<option value="${s}" ${val===s?'selected':''}>${s}</option>`).join('')}</select></td>`; 
+                        else if(j<numCols-1||numCols<=1){ 
+                            const it=(j>=2&&(tableId==='decisionsTable'||tableId==='tasksTable'))?'date':'text'; 
+                            h+=`<td><input type="${it}" value="${esc(val||'')}" placeholder=""></td>`; 
+                        } 
+                    }); 
+                    h+=`<td class="row-actions no-print"><button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button></td>`; 
+                    tr.innerHTML=h; 
+                    tbody.appendChild(tr); 
+                }); 
+                renumberTableRows(tbody);
+            }
+            function addEmptyRow(tbody,numCols,lastColType){ 
+                const tr=document.createElement('tr'); 
+                let h='<td>1</td>'; 
+                for(let j=0;j<numCols-1;j++){ 
+                    if(lastColType==='textarea'&&j===numCols-2) h+='<td><textarea rows="2"></textarea></td>'; 
+                    else if(lastColType==='select'&&j===numCols-2) h+=`<td><select>${['لم تبدأ','قيد التنفيذ','مكتملة','متأخرة','ملغاة'].map(s=>`<option value="${s}">${s}</option>`).join('')}</select></td>`; 
+                    else{ 
+                        const it=(j>=2&&numCols>=4)?'date':'text'; 
+                        h+=`<td><input type="${it}" placeholder=""></td>`; 
+                    } 
+                } 
+                h+='<td class="row-actions no-print"><button type="button" class="row-delete-btn" onclick="removeTableRow(this)">×</button></td>'; 
+                tr.innerHTML=h; 
+                tbody.appendChild(tr); 
+            }
+            function esc(s){ if(!s) return ''; return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+            function resetForm() {
+                if(currentMeetingId && meetings.some(m=>m.id===currentMeetingId) && !confirm('هل أنت متأكد من إنشاء نموذج جديد؟ سيتم فقدان التغييرات غير المحفوظة.')) return;
+                currentMeetingId=null; 
+                $('#meetingId').value='';
+                ['projectName','entity','meetingNumber','meetingDate','meetingTime','meetingLocation','chairperson','secretary','projectManager','nextMeetingDate','nextMeetingTime','nextMeetingLocation','nextMeetingTopic'].forEach(id=>$('#'+id).value='');
+                autoGenerateMeetingNumber(); 
+                setDefaultDates();
+                ['attendeesTable','agendaTable','discussionsTable','decisionsTable','tasksTable','risksTable'].forEach((tid,i)=>clearTableRows(tid,[1,3,3,1,1,1][i]));
+                updateSignatureBlock(); 
+                $('#displayMeetingNumber').textContent=$('#meetingNumber').value; 
+                switchTab('tab-form'); 
+                showToast('تم إنشاء نموذج جديد ✨','info');
+            }
+            function clearTableRows(tableId,keep){ 
+                const tbody=document.querySelector(`#${tableId} tbody`); 
+                if(!tbody) return; 
+                const rows=tbody.querySelectorAll('tr'); 
+                while(rows.length>keep) rows[rows.length-1].remove(); 
+                tbody.querySelectorAll('tr').forEach(row=>{ 
+                    row.querySelectorAll('input,textarea').forEach(el=>{ if(el.type==='date') el.value=''; else el.value=''; }); 
+                    const sel=row.querySelector('select'); 
+                    if(sel) sel.selectedIndex=0; 
+                }); 
+                renumberTableRows(tbody); 
+            }
+
+            function deleteMeeting(meetingId) { 
+                if(!confirm('هل أنت متأكد من حذف هذا الاجتماع؟ لا يمكن التراجع عن هذا الإجراء.')) return; 
+                meetings=meetings.filter(m=>m.id!==meetingId); 
+                if(currentMeetingId===meetingId) resetForm(); 
+                saveData(); 
+                updateBadges(); 
+                renderMeetingsLog(); 
+                renderTasksLog(); 
+                populateReportSelector(); 
+                showToast('تم حذف الاجتماع 🗑️','info'); 
+            }
+
+            function renderMeetingsLog() {
+                const tbody = document.querySelector('#meetingsLogTable tbody'); 
+                if(!tbody) return;
+                if(meetings.length===0) { 
+                    tbody.innerHTML=`<tr><td colspan="6"><div class="empty-state"><span class="empty-icon">📭</span><p>لا توجد اجتماعات مسجلة بعد</p></div></td></tr>`; 
+                    return; 
+                }
+                tbody.innerHTML = meetings.map((m,i)=>`<tr style="animation:fadeSlideUp 0.3s ease ${i*0.05}s both;"><td><strong style="color:var(--primary);">${m.meetingNumber||'—'}</strong></td><td>${m.meetingDate||'—'}</td><td>${(m.attendees||[]).length}</td><td>${(m.decisions||[]).length}</td><td><span class="badge-status ${m.status==='مكتمل'?'status-completed':'status-upcoming'}">${m.status||'مكتمل'}</span></td><td class="no-print"><button class="btn btn-xs btn-ghost" onclick="loadMeetingIntoForm('${m.id}')">👁️ عرض</button> <button class="btn btn-xs btn-ghost" onclick="viewReport('${m.id}')">📄 تقرير</button> <button class="btn btn-xs btn-danger" onclick="deleteMeeting('${m.id}')">🗑️</button></td></tr>`).join('');
+            }
+
+            function renderTasksLog(filter='all') {
+                activeFilter=filter; 
+                const tbody=document.querySelector('#tasksLogTable tbody'); 
+                if(!tbody) return;
+                let allTasks=[]; 
+                meetings.forEach(m=>{ 
+                    (m.tasks||[]).forEach(t=>{ 
+                        if(t.description&&t.description.trim()) allTasks.push({...t, meetingNumber:m.meetingNumber||'—'}); 
+                    }); 
+                });
+                if(filter!=='all') allTasks=allTasks.filter(t=>t.status===filter);
+                if(allTasks.length===0){
+                    tbody.innerHTML=`<tr><td colspan="6"><div class="empty-state"><span class="empty-icon">📋</span><p>${filter!=='all'?'لا مهام بهذه الحالة':'لا مهام مسجلة بعد'}</p></div></td></tr>`; 
+                    return; 
+                }
+                const scMap={'مكتملة':'status-completed','قيد التنفيذ':'status-in-progress','متأخرة':'status-delayed','ملغاة':'status-cancelled'};
+                tbody.innerHTML = allTasks.map((t,i)=>`<tr style="animation:fadeSlideUp 0.3s ease ${i*0.03}s both;"><td><strong style="color:var(--primary);font-family:var(--font-mono);">${t.taskNumber||'—'}</strong></td><td>${esc(t.description||'')}</td><td>${esc(t.responsible||'—')}</td><td>${t.endDate||'—'}</td><td><span class="badge-status ${scMap[t.status]||'status-not-started'}">${t.status||'لم تبدأ'}</span></td><td><span style="background:var(--surface-alt);padding:4px 10px;border-radius:20px;font-size:0.8rem;font-weight:600;color:var(--text-secondary);">${t.meetingNumber}</span></td></tr>`).join('');
+            }
+
+            function setupFilterButtons() {
+                $$('.filter-task-btn').forEach(btn=>btn.addEventListener('click',function(){ 
+                    $$('.filter-task-btn').forEach(b=>b.classList.remove('active')); 
+                    this.classList.add('active'); 
+                    renderTasksLog(this.getAttribute('data-filter')); 
+                }));
+            }
+
+            // ── REPORT FUNCTIONS ──────────────
+            function populateReportSelector() {
+                const select = $('#reportMeetingSelect'); 
+                if(!select) return;
+                select.innerHTML = '<option value="">-- اختر اجتماعاً --</option>';
+                meetings.forEach(m => {
+                    const option = document.createElement('option');
+                    option.value = m.id;
+                    option.textContent = `اجتماع رقم ${m.meetingNumber || '—'} - ${m.meetingDate || '—'}`;
+                    select.appendChild(option);
+                });
+                if (currentMeetingId && meetings.some(m=>m.id===currentMeetingId)) {
+                    select.value = currentMeetingId;
+                    generateReport();
+                }
+            }
+            function viewReport(meetingId) {
+                switchTab('tab-report');
+                setTimeout(() => {
+                    const select = $('#reportMeetingSelect');
+                    if(select) { select.value = meetingId; generateReport(); }
+                }, 100);
+            }
+            function generateReport() {
+                const select = $('#reportMeetingSelect');
+                const meetingId = select ? select.value : null;
+                const container = $('#reportContent');
+                if (!meetingId) {
+                    container.innerHTML = `<div class="empty-state"><span class="empty-icon">📄</span><p>الرجاء اختيار اجتماع لعرض تقرير المحضر.</p></div>`;
+                    return;
+                }
+                const m = meetings.find(x => x.id === meetingId);
+                if (!m) { container.innerHTML = `<div class="empty-state"><p>الاجتماع غير موجود</p></div>`; return; }
+
+                const dateParts = m.meetingDate ? m.meetingDate.split('-') : [];
+                const formattedDate = dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : '—';
+
+                let html = `
+                <div class="report-printable" style="display:block;">
+                    <div class="report-header">
+                        <h1>محضر اجتماع رقم (${m.meetingNumber || '—'})</h1>
+                        <div class="subtitle">${esc(m.projectName || 'نظام إدارة الحجر الصحي ومعمل الرقابة على الأغذية')} — ${esc(m.entity || 'قطاع البحر الأحمر')}</div>
+                    </div>
+                    <div class="report-section">
+                        <h2>معلومات الاجتماع</h2>
+                        <table class="report-table">
+                            <tr><th>رقم الاجتماع</th><td><strong>${m.meetingNumber||'—'}</strong></td><th>التاريخ</th><td>${formattedDate}</td></tr>
+                            <tr><th>الوقت</th><td>${m.meetingTime||'—'}</td><th>المكان</th><td>${m.meetingLocation||'—'}</td></tr>
+                            <tr><th>رئيس الاجتماع</th><td>${m.chairperson||'—'}</td><th>مقرر الاجتماع</th><td>${m.secretary||'—'}</td></tr>
+                            <tr><th>مدير المشروع</th><td colspan="3">${m.projectManager||'—'}</td></tr>
+                        </table>
+                    </div>
+                    <div class="report-section">
+                        <h2>الحضور</h2>
+                        <table class="report-table">
+                            <thead><tr><th>#</th><th>الاسم</th><th>الوظيفة</th><th>التوقيع</th></tr></thead>
+                            <tbody>${(m.attendees||[]).length ? m.attendees.map((a,i)=>`<tr><td>${i+1}</td><td>${esc(a.name||'—')}</td><td>${esc(a.role||'—')}</td><td>${esc(a.signature||'—')}</td></tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">لا يوجد حضور مسجل</td></tr>'}</tbody>
+                        </table>
+                    </div>
+                    <div class="report-section">
+                        <h2>جدول الأعمال</h2>
+                        <ol style="padding-right:24px;line-height:2;">${(m.agenda||[]).length ? m.agenda.map(a=>`<li style="margin-bottom:4px;">${esc(a)}</li>`).join('') : '<li style="color:var(--text-muted);">لا توجد بنود مسجلة</li>'}</ol>
+                    </div>
+                    <div class="report-section">
+                        <h2>المناقشات</h2>
+                        ${(m.discussions||[]).length ? m.discussions.map((d,i)=>`<div style="margin-bottom:16px;padding:12px;background:#f8fafc;border-radius:8px;border-right:3px solid var(--primary);"><strong style="color:var(--primary);display:block;margin-bottom:6px;">البند ${i+1}: ${esc(d.title||'—')}</strong><p style="margin:0;color:var(--text-secondary);line-height:1.7;">${esc(d.description||'—')}</p></div>`).join('') : '<p style="color:var(--text-muted);text-align:center;padding:16px;">لا توجد مناقشات مسجلة</p>'}
+                    </div>
+                    <div class="report-section">
+                        <h2>القرارات</h2>
+                        <table class="report-table">
+                            <thead><tr><th>رقم</th><th>القرار</th><th>المسؤول</th><th>تاريخ التنفيذ</th></tr></thead>
+                            <tbody>${(m.decisions||[]).length ? m.decisions.map(d=>`<tr><td><strong>${d.number}</strong></td><td>${esc(d.decision||'—')}</td><td>${esc(d.responsible||'—')}</td><td>${d.implementationDate||'—'}</td></tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">لا توجد قرارات مسجلة</td></tr>'}</tbody>
+                        </table>
+                    </div>
+                    <div class="report-section">
+                        <h2>المهام المكلفة</h2>
+                        <table class="report-table">
+                            <thead><tr><th>المهمة</th><th>المسؤول</th><th>تاريخ البدء</th><th>تاريخ الانتهاء</th><th>الحالة</th></tr></thead>
+                            <tbody>${(m.tasks||[]).length ? m.tasks.map(t=>`<tr><td>${esc(t.description||'—')}</td><td>${esc(t.responsible||'—')}</td><td>${t.startDate||'—'}</td><td>${t.endDate||'—'}</td><td><span class="badge-status ${t.status==='مكتملة'?'status-completed':t.status==='قيد التنفيذ'?'status-in-progress':t.status==='متأخرة'?'status-delayed':t.status==='ملغاة'?'status-cancelled':'status-not-started'}">${t.status||'لم تبدأ'}</span></td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">لا توجد مهام مسجلة</td></tr>'}</tbody>
+                        </table>
+                    </div>
+                    <div class="report-section">
+                        <h2>المخاطر والملاحظات</h2>
+                        <table class="report-table">
+                            <thead><tr><th>الملاحظة/الخطر</th><th>التأثير</th><th>الإجراء المطلوب</th></tr></thead>
+                            <tbody>${(m.risks||[]).length ? m.risks.map(r=>`<tr><td>${esc(r.note||'—')}</td><td>${esc(r.impact||'—')}</td><td>${esc(r.requiredAction||'—')}</td></tr>`).join('') : '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);">لا توجد ملاحظات مسجلة</td></tr>'}</tbody>
+                        </table>
+                    </div>
+                    <div class="report-section">
+                        <h2>الاجتماع القادم</h2>
+                        <table class="report-table">
+                            <tr><th>التاريخ</th><td>${m.nextMeeting?.date||'—'}</td><th>الوقت</th><td>${m.nextMeeting?.time||'—'}</td></tr>
+                            <tr><th>المكان</th><td>${m.nextMeeting?.location||'—'}</td><th>الموضوع</th><td>${m.nextMeeting?.topic||'—'}</td></tr>
+                        </table>
+                    </div>
+                    <div class="signature-block report-sigs" style="margin-top:36px; border-top:2px solid #eee; padding-top:24px;">
+                        <div class="signature-item"><div class="sig-label">رئيس الاجتماع</div><div class="sig-line"></div><div class="sig-name">${m.chairperson||'____________________'}</div></div>
+                        <div class="signature-item"><div class="sig-label">مقرر الاجتماع</div><div class="sig-line"></div><div class="sig-name">${m.secretary||'____________________'}</div></div>
+                        <div class="signature-item"><div class="sig-label">التاريخ</div><div class="sig-line"></div><div class="sig-name">${formattedDate}</div></div>
+                    </div>
+                </div>`;
+                container.innerHTML = html;
+            }
+
+            function printReport() {
+                if (!document.getElementById('tab-report').classList.contains('active')) {
+                    switchTab('tab-report');
+                    setTimeout(() => {
+                        if ($('#reportMeetingSelect').value) generateReport();
+                        setTimeout(() => window.print(), 300);
+                    }, 200);
+                } else {
+                    if ($('#reportMeetingSelect').value) generateReport();
+                    setTimeout(() => window.print(), 200);
+                }
+            }
+
+            function printMeeting() { 
+                updateSignatureBlock(); 
+                $('#displayMeetingNumber').textContent = $('#meetingNumber').value || '___'; 
+                window.print(); 
+            }
+
+            // ── EXPORT/IMPORT ─────────────────
+            function exportAllData() { 
+                const blob = new Blob([JSON.stringify({meetings, globalTaskCounter, exportedAt: new Date().toISOString(), version:'2.0'},null,2)],{type:'application/json'}); 
+                const a=document.createElement('a'); 
+                a.href=URL.createObjectURL(blob); 
+                a.download=`اجتماعات_الحجر_الصحي_${new Date().toISOString().split('T')[0]}.json`; 
+                document.body.appendChild(a); 
+                a.click(); 
+                document.body.removeChild(a); 
+                showToast('تم تصدير البيانات بنجاح 📥','success'); 
+            }
+            function importDataPrompt() { 
+                if(meetings.length>0 && !confirm('سيتم استبدال جميع البيانات الحالية. هل تريد المتابعة؟')) return; 
+                $('#importFileInput').click(); 
+            }
+            function handleImportFile(event) { 
+                const file=event.target.files[0]; 
+                if(!file) return; 
+                const reader=new FileReader(); 
+                reader.onload=function(e){ 
+                    try{ 
+                        const data=JSON.parse(e.target.result); 
+                        if(!data.meetings||!Array.isArray(data.meetings)) throw new Error('تنسيق الملف غير صالح'); 
+                        meetings=data.meetings; 
+                        globalTaskCounter=data.globalTaskCounter||1; 
+                        saveData(); 
+                        updateBadges(); 
+                        renderMeetingsLog(); 
+                        renderTasksLog(); 
+                        populateReportSelector(); 
+                        resetForm(); 
+                        showToast('تم استيراد البيانات بنجاح 📤','success'); 
+                    }catch(err){ 
+                        showToast('خطأ في الاستيراد: '+err.message,'error'); 
+                    } 
+                }; 
+                reader.readAsText(file); 
+                event.target.value=''; 
+            }
+
+            // ── EXPOSE ────────────────────────
+            window.saveMeeting = saveMeeting; 
+            window.resetForm = resetForm; 
+            window.printMeeting = printMeeting;
+            window.deleteMeeting = deleteMeeting; 
+            window.loadMeetingIntoForm = loadMeetingIntoForm;
+            window.switchTab = switchTab; 
+            window.removeTableRow = removeTableRow;
+            window.addAttendeeRow = addAttendeeRow; 
+            window.addAgendaRow = addAgendaRow; 
+            window.addDiscussionRow = addDiscussionRow;
+            window.addDecisionRow = addDecisionRow; 
+            window.addTaskRow = addTaskRow; 
+            window.addRiskRow = addRiskRow;
+            window.exportAllData = exportAllData; 
+            window.importDataPrompt = importDataPrompt; 
+            window.handleImportFile = handleImportFile;
+            window.viewReport = viewReport; 
+            window.generateReport = generateReport; 
+            window.printReport = printReport;
+
+            init();
+            console.log('✅ نظام سجل الاجتماعات v2.1 جاهز');
+        })();
+    </script>
+</body>
+</html>
